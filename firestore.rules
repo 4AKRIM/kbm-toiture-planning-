@@ -1,0 +1,14 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Toutes les données de l'équipe vivent sous ce même identifiant partagé
+    // (voir EQUIPE_ID dans lib/auth-context.tsx) : n'importe quel compte
+    // authentifié sur ce projet Firebase peut lire/écrire, pour que plusieurs
+    // membres de l'équipe voient et modifient les mêmes données en direct.
+    match /users/bIUnY75C2pQqUJMXoKxXxhG9y7r1/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

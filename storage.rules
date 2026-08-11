@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Même principe que Firestore : espace de stockage partagé par toute
+    // l'équipe (voir EQUIPE_ID dans lib/auth-context.tsx).
+    match /users/bIUnY75C2pQqUJMXoKxXxhG9y7r1/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

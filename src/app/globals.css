@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme(colors.ardoise.300) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: theme(colors.ardoise.300);
+  border-radius: 999px;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: theme(colors.ardoise.600);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-ardoise-25 text-ardoise-900 dark:bg-ardoise-950 dark:text-ardoise-50;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  background-image: radial-gradient(
+    ellipse 900px 500px at 50% -10%,
+    rgba(244, 96, 13, 0.05),
+    transparent
+  );
+  background-attachment: fixed;
+}
+.dark body {
+  background-image: radial-gradient(
+    ellipse 900px 500px at 50% -10%,
+    rgba(244, 96, 13, 0.08),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid theme(colors.tuile.500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Effet "toit" — chevron utilisé comme signature visuelle (logo, fonds) */
+.roofline {
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+/* Halo doux derrière les éléments de marque (logo, boutons premium) */
+.brand-glow {
+  box-shadow: 0 0 0 1px rgba(244, 96, 13, 0.14), 0 10px 24px -8px rgba(244, 96, 13, 0.4);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    theme(colors.ardoise.100) 25%,
+    theme(colors.ardoise.200) 37%,
+    theme(colors.ardoise.100) 63%
+  );
+  background-size: 400% 100%;
+  @apply animate-shimmer;
+}
+.dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    theme(colors.ardoise.800) 25%,
+    theme(colors.ardoise.700) 37%,
+    theme(colors.ardoise.800) 63%
+  );
+  background-size: 400% 100%;
+}

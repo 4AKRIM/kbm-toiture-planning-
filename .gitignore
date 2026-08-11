@@ -1,0 +1,47 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# email-worker
+email-worker/node_modules
+email-worker/.env
+
+# vercel
+.vercel
+
+# firebase local cache
+.firebase/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# iOS / Capacitor — régénérés à chaque build (npm run build + npx cap sync ios)
+ios/App/App/public/
+ios/App/build/
+ios/App/DerivedData/
+ios/App/Pods/
+ios/App/*.xcworkspace/xcuserdata/
+ios/App/*.xcodeproj/xcuserdata/
+ios/App/*.xcodeproj/project.xcworkspace/xcuserdata/
+*.ipa
+*.xcarchive
